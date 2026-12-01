@@ -1,0 +1,11 @@
+PASS: one visible panel
+PASS: press addTask
+PASS: Release writes new task to Application Support
+PASS: press toggle-CC3CD6FA-43D8-4262-8E8C-903A138B483D
+PASS: Release completion persists
+PASS: press delete-CC3CD6FA-43D8-4262-8E8C-903A138B483D
+PASS: press confirmDelete
+PASS: Release deletes only the smoke-test task; original tasks unchanged
+PASS: Release retains no-Dock policy
+WINDOW_ID 725
+RELEASE SMOKE CHECKS PASSED

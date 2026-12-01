@@ -1,0 +1,59 @@
+PASS: one visible panel
+PASS: isolated data starts empty
+PASS: press addTask
+PASS: blank Enter does not create a task
+PASS: Esc cancels new editor
+PASS: one visible panel
+PASS: press addTask
+PASS: editing holds panel open after pointer leaves
+PASS: task 1 is atomically saved
+PASS: one visible panel
+PASS: press addTask
+PASS: press saveTask
+PASS: task 2 is atomically saved
+PASS: one visible panel
+PASS: press addTask
+PASS: task 3 is atomically saved
+PASS: one visible panel
+PASS: press addTask
+PASS: task 4 is atomically saved
+PASS: one visible panel
+PASS: press addTask
+PASS: task 5 is atomically saved
+PASS: one visible panel
+PASS: press addTask
+PASS: task 6 is atomically saved
+PASS: one visible panel
+PASS: press addTask
+PASS: task 7 is atomically saved
+PASS: one visible panel
+PASS: press addTask
+PASS: task 8 is atomically saved
+PASS: one visible panel
+PASS: press addTask
+PASS: task 9 is atomically saved
+PASS: one visible panel
+PASS: press addTask
+PASS: task 10 is atomically saved
+PASS: one visible panel
+PASS: press title-2847263C-6D7C-4C74-9B99-A015927C2A80
+PASS: Esc retains original task
+PASS: press title-2847263C-6D7C-4C74-9B99-A015927C2A80
+PASS: outside click saves edited Chinese content
+PASS: outside click closes editor panel
+PASS: one visible panel
+PASS: press toggle-2847263C-6D7C-4C74-9B99-A015927C2A80
+PASS: checkbox completes task
+PASS: press toggle-2847263C-6D7C-4C74-9B99-A015927C2A80
+PASS: checkbox restores task
+PASS: press delete-9FEA7B5C-9E44-43D9-9829-B0D193C6D99F
+PASS: delete waits for confirmation
+PASS: press confirmDelete
+PASS: confirmed delete persists
+PASS: add row stays fixed while long list scrolls
+PASS: normal quit requested
+PASS: normal quit completes
+PASS: one visible panel
+PASS: JSON unchanged across quit and relaunch
+PASS: all task content and statuses survive offline relaunch
+ALL STAGE B UI CHECKS PASSED

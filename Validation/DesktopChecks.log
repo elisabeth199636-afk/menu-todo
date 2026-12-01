@@ -1,0 +1,17 @@
+Stage A desktop checks, local macOS 27.2.1 arm64, 2026-12-01/02 Asia/Shanghai.
+PASS: Debug app started in GUI session; activation policy accessory.
+PASS: 20 actual hover cycles; exactly one panel per open.
+PASS: 20 icon-to-panel crossings remain open.
+PASS: 20 exits close the panel.
+PASS: foreground app retained across all hover cycles.
+PASS: left click closes; no reopen while cursor remains on icon.
+PASS: left click reopens.
+PASS: outside click closes within 100 ms.
+PASS: right-click quit menu observed; physical click terminated app.
+PASS: final Release app path, activation policy and signature checked.
+PASS: final Release hover on active external display; foreground retained.
+PASS: final Release panel more menu observed in screenshot.
+PASS: final Release panel menu quit terminated app; app relaunched for local trial.
+LIMITATION: mirrored status item on an inactive display did not hover-open; works after that display is activated.
+TOOL LIMITATION: standard xcodebuild test runner timed out; direct XCTest bundle ran successfully.
+TOOL LIMITATION: integrated desktop script returned failure on AX menu lookup; right-click quit verified separately using observed screen coordinates.

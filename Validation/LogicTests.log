@@ -1,0 +1,29 @@
+Test Suite 'All tests' started at 2026-12-01 23:28:26.443.
+Test Suite 'MenuTodoTests.xctest' started at 2026-12-01 23:28:26.443.
+Test Suite 'HoverAndPlacementTests' started at 2026-12-01 23:28:26.443.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testClickCloseCancelsPendingHover]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testClickCloseCancelsPendingHover]' passed (0.002 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testCloseRechecksActualPointerPosition]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testCloseRechecksActualPointerPosition]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testCloseRequires350Milliseconds]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testCloseRequires350Milliseconds]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testCrossingGapIntoPanelCancelsClose]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testCrossingGapIntoPanelCancelsClose]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testHoverRequires150Milliseconds]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testHoverRequires150Milliseconds]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testLeavingBeforeOpenCancelsIt]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testLeavingBeforeOpenCancelsIt]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testOutsideClickCancelsPendingTransition]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testOutsideClickCancelsPendingTransition]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testPanelClampsToBothScreenEdges]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testPanelClampsToBothScreenEdges]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testPanelHandlesNegativeDisplayCoordinates]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testPanelHandlesNegativeDisplayCoordinates]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testTwentyHoverCycles]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testTwentyHoverCycles]' passed (0.000 seconds).
+Test Suite 'HoverAndPlacementTests' passed at 2026-12-01 23:28:26.447.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'MenuTodoTests.xctest' passed at 2026-12-01 23:28:26.447.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'All tests' passed at 2026-12-01 23:28:26.447.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
