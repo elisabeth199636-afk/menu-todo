@@ -10,6 +10,7 @@ final class MenuBarController: NSObject {
     private let session: TaskSession
     private var hover = HoverState()
     private var transitionTimer: Timer?
+    private var dateTimer: Timer?
     private var globalClickMonitor: Any?
     private var localClickMonitor: Any?
     private var isMenuOpen = false
@@ -41,6 +42,11 @@ final class MenuBarController: NSObject {
         }
         configureStatusItem()
         configurePanel()
+        for name in [Notification.Name.NSCalendarDayChanged, .NSSystemTimeZoneDidChange, .NSSystemClockDidChange] {
+            NotificationCenter.default.addObserver(self, selector: #selector(dateChanged), name: name, object: nil)
+        }
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(dateChanged), name: NSWorkspace.didWakeNotification, object: nil)
+        scheduleDateRefresh()
         NotificationCenter.default.addObserver(self, selector: #selector(screenChanged),
                                                 name: NSApplication.didChangeScreenParametersNotification,
                                                 object: nil)
@@ -50,6 +56,7 @@ final class MenuBarController: NSObject {
     }
 
     func stop() {
+        dateTimer?.invalidate()
         transitionTimer?.invalidate()
         transitionTimer = nil
         removeClickMonitors()
@@ -130,6 +137,8 @@ final class MenuBarController: NSObject {
 
     private func synchronize() {
         if hover.isVisible && !panel.isVisible {
+            session.panelOpened()
+            scheduleDateRefresh()
             positionPanel()
             // Hover never activates the application or takes keyboard focus.
             panel.orderFrontRegardless()
@@ -219,6 +228,19 @@ final class MenuBarController: NSObject {
         if iconFrame?.contains(point) != true && (!panel.isVisible || !panel.frame.contains(point)) {
             leftRegion()
         }
+    }
+
+    @objc private func dateChanged() {
+        session.refreshDate()
+        scheduleDateRefresh()
+    }
+    private func scheduleDateRefresh() {
+        dateTimer?.invalidate()
+        let interval = max(0.1, LocalDay.nextMidnight(after: Date()).timeIntervalSinceNow)
+        dateTimer = Timer.scheduledTimer(withTimeInterval: interval, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated { self?.dateChanged() }
+        }
+        dateTimer?.tolerance = 1
     }
 
     @objc private func quitApplication() { NSApp.terminate(nil) }

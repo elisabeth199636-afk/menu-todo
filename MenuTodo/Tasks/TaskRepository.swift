@@ -1,14 +1,12 @@
 import Foundation
+import CryptoKit
 
 protocol TaskRepository {
     func load() throws -> [TodoTask]
     func save(_ tasks: [TodoTask]) throws
 }
-
 enum TaskFileError: LocalizedError {
-    case unsupportedVersion(Int)
-    case invalidContents
-
+    case unsupportedVersion(Int), invalidContents
     var errorDescription: String? {
         switch self {
         case .unsupportedVersion(let version): return "任务文件版本（\(version)）暂不支持，原文件未被覆盖。"
@@ -17,8 +15,62 @@ enum TaskFileError: LocalizedError {
     }
 }
 
+enum TaskMigration {
+    static func timestamp(_ string: String) -> Date? {
+        let formatter = ISO8601DateFormatter()
+        if let date = formatter.date(from: string) { return date }
+        formatter.formatOptions.insert(.withFractionalSeconds)
+        return formatter.date(from: string)
+    }
+    static func decoder() -> JSONDecoder {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .custom { decoder in
+            let c = try decoder.singleValueContainer(); let value = try c.decode(String.self)
+            guard let date = timestamp(value) else { throw DecodingError.dataCorruptedError(in: c, debugDescription: "Invalid timestamp") }
+            return date
+        }
+        return decoder
+    }
+    static func migrate(_ data: Data, at now: Date, calendar: Calendar) throws -> Data {
+        guard var document = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let version = document["schemaVersion"] as? Int else { throw TaskFileError.invalidContents }
+        guard version == 1 else {
+            if version == 2 { return data }
+            throw TaskFileError.unsupportedVersion(version)
+        }
+        guard let tasks = document["tasks"] as? [[String: Any]] else { throw TaskFileError.invalidContents }
+        document["tasks"] = tasks.map { original in
+            var task = original
+            if task["plannedDate"] == nil || task["plannedDate"] is NSNull {
+                let created = (task["createdAt"] as? String).flatMap(timestamp)
+                task["plannedDate"] = LocalDay(created ?? now, calendar: calendar).description
+                task["plannedDateIsMigrationDefault"] = created == nil
+            }
+            if task["isCompleted"] as? Bool == true,
+               task["completedLocalDate"] == nil || task["completedLocalDate"] is NSNull,
+               let time = (task["completedAt"] as? String).flatMap(timestamp) {
+                task["completedLocalDate"] = LocalDay(time, calendar: calendar).description
+            }
+            return task
+        }
+        document["schemaVersion"] = 2
+        let result = try JSONSerialization.data(withJSONObject: document, options: [.prettyPrinted, .sortedKeys])
+        try validate(decoder().decode(TaskDocument.self, from: result))
+        return result
+    }
+    static func validate(_ document: TaskDocument) throws {
+        guard document.schemaVersion == 2, Set(document.tasks.map(\.id)).count == document.tasks.count,
+              document.tasks.allSatisfy({ !$0.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.sortOrder >= 0 }) else {
+            throw TaskFileError.invalidContents
+        }
+    }
+}
+
 struct JSONTaskRepository: TaskRepository {
     let fileURL: URL
+    var now: () -> Date = Date.init
+    var calendar: () -> Calendar = { LocalDay.calendar }
+    var writeData: (Data, URL) throws -> Void = { try $0.write(to: $1, options: .atomic) }
 
     static func applicationRepository() -> JSONTaskRepository {
         #if DEBUG
@@ -27,37 +79,38 @@ struct JSONTaskRepository: TaskRepository {
         }
         #endif
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return JSONTaskRepository(fileURL: support.appendingPathComponent("MenuTodo", isDirectory: true)
-            .appendingPathComponent("tasks.json"))
+        return JSONTaskRepository(fileURL: support.appendingPathComponent("MenuTodo", isDirectory: true).appendingPathComponent("tasks.json"))
     }
-
-    func load() throws -> [TodoTask] {
+    func load() throws -> [TodoTask] { try readDocument()?.tasks ?? [] }
+    private func readDocument() throws -> TaskDocument? {
         let data: Data
         do { data = try Data(contentsOf: fileURL) }
-        catch let error as NSError where error.domain == NSCocoaErrorDomain && error.code == NSFileReadNoSuchFileError {
-            return []
-        }
-        // Inspect the version before decoding task fields from a future schema.
+        catch let error as NSError where error.domain == NSCocoaErrorDomain && error.code == NSFileReadNoSuchFileError { return nil }
         struct Header: Decodable { let schemaVersion: Int }
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        let version = try decoder.decode(Header.self, from: data).schemaVersion
-        guard version == 1 else { throw TaskFileError.unsupportedVersion(version) }
-        let document = try decoder.decode(TaskDocument.self, from: data)
-        guard Set(document.tasks.map(\.id)).count == document.tasks.count,
-              document.tasks.allSatisfy({ !$0.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                  && $0.sortOrder >= 0 && ($0.isCompleted == ($0.completedAt != nil)) }) else {
-            throw TaskFileError.invalidContents
+        let version = try JSONDecoder().decode(Header.self, from: data).schemaVersion
+        guard version == 1 || version == 2 else { throw TaskFileError.unsupportedVersion(version) }
+        let migrated = try TaskMigration.migrate(data, at: now(), calendar: calendar())
+        let document = try TaskMigration.decoder().decode(TaskDocument.self, from: migrated)
+        try TaskMigration.validate(document)
+        if version == 1 {
+            let hash = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+            let backup = fileURL.deletingLastPathComponent().appendingPathComponent("tasks.schema1-backup-\(hash).json")
+            if FileManager.default.fileExists(atPath: backup.path) {
+                guard try Data(contentsOf: backup) == data else { throw TaskFileError.invalidContents }
+            } else { try data.write(to: backup, options: .withoutOverwriting) }
+            // A backup is durable before the only mutation, an atomic replacement.
+            try writeData(migrated, fileURL)
         }
-        return document.tasks
+        return document
     }
-
     func save(_ tasks: [TodoTask]) throws {
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
+        let metadata = try readDocument()?.metadata ?? [:]
+        let document = TaskDocument(tasks: tasks, metadata: metadata)
+        try TaskMigration.validate(document)
+        let encoder = JSONEncoder(); encoder.dateEncodingStrategy = .iso8601
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        let data = try encoder.encode(TaskDocument(tasks: tasks))
+        let data = try encoder.encode(document)
         try FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try data.write(to: fileURL, options: .atomic)
+        try writeData(data, fileURL)
     }
 }

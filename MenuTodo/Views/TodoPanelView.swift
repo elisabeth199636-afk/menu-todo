@@ -9,38 +9,59 @@ struct TodoPanelView: View {
         VStack(spacing: 0) {
             HStack {
                 Text("待办").font(.headline)
-                Text("\(store.tasks.filter { !$0.isCompleted }.count)")
-                    .font(.caption).foregroundStyle(.secondary)
+                Text("\(session.pendingTasks.count)").font(.caption).foregroundStyle(.secondary)
                 Spacer()
                 Button(action: showMore) {
                     Image(systemName: "ellipsis").frame(width: 24, height: 24).contentShape(Rectangle())
-                }
-                .buttonStyle(.borderless).help("更多").accessibilityLabel("更多")
-            }
-            .padding(.horizontal, 16).padding(.vertical, 10)
+                }.buttonStyle(.borderless).help("更多").accessibilityLabel("更多")
+            }.padding(.horizontal, 16).padding(.vertical, 10)
+            HStack {
+                Button { session.navigate(days: -1) } label: {
+                    Image(systemName: "chevron.left").frame(width: 28, height: 28).contentShape(Rectangle())
+                }.accessibilityLabel("前一天").accessibilityIdentifier("previousDay")
+                Spacer(minLength: 0)
+                Button(action: session.returnToToday) {
+                    Text(session.dateTitle).font(.system(size: 13)).frame(height: 28).contentShape(Rectangle())
+                }.accessibilityLabel(session.dateTitle + "，点击返回今天").accessibilityIdentifier("selectedDate")
+                Spacer(minLength: 0)
+                Button { session.navigate(days: 1) } label: {
+                    Image(systemName: "chevron.right").frame(width: 28, height: 28).contentShape(Rectangle())
+                }.accessibilityLabel("后一天").accessibilityIdentifier("nextDay")
+            }.buttonStyle(.plain).padding(.horizontal, 12).padding(.bottom, 5)
             Divider()
-
             if let message = store.storageError {
                 VStack(alignment: .leading, spacing: 5) {
                     Text(message).font(.caption).foregroundStyle(.red).textSelection(.enabled)
                     if store.isReadOnly { Button("重试读取", action: store.reload).font(.caption) }
-                }
-                .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
             }
-
-            if store.tasks.isEmpty {
+            if session.pendingTasks.isEmpty && session.completedTasks.isEmpty && session.unknownCompletedTasks.isEmpty {
                 VStack(spacing: 10) {
                     Image(systemName: "checklist").font(.system(size: 27, weight: .light)).accessibilityHidden(true)
-                    Text(store.isReadOnly ? "暂时无法读取任务" : "暂无任务").font(.callout)
-                }
-                .foregroundStyle(.secondary).frame(maxWidth: .infinity, maxHeight: .infinity)
+                    Text(store.isReadOnly ? "暂时无法读取任务" : session.selectedDate == session.today ? "今天还没有待办" : "这一天没有任务").font(.callout)
+                }.foregroundStyle(.secondary).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 ScrollViewReader { proxy in
                     ScrollView {
                         LazyVStack(spacing: 0) {
-                            ForEach(store.sortedTasks) { task in
+                            ForEach(session.pendingTasks) { task in
                                 TaskRow(task: task, session: session).id(task.id)
                                 Divider().padding(.leading, 40)
+                            }
+                            if !session.completedTasks.isEmpty {
+                                foldHeader("已完成 · \(session.completedTasks.count)", expanded: $session.completedExpanded, id: "completedSection")
+                                if session.completedExpanded {
+                                    ForEach(session.completedTasks) { task in
+                                        TaskRow(task: task, session: session).id(task.id)
+                                        Divider().padding(.leading, 40)
+                                    }
+                                }
+                            }
+                            if !session.unknownCompletedTasks.isEmpty {
+                                foldHeader("旧记录 · 日期未知（\(session.unknownCompletedTasks.count)）", expanded: $session.unknownExpanded, id: "unknownSection")
+                                if session.unknownExpanded {
+                                    ForEach(session.unknownCompletedTasks) { task in TaskRow(task: task, session: session).id(task.id) }
+                                }
                             }
                         }.padding(.vertical, 4)
                     }
@@ -49,25 +70,34 @@ struct TodoPanelView: View {
                             DispatchQueue.main.async { proxy.scrollTo(id, anchor: .center) }
                         }
                     }
+                    .onChange(of: session.selectedDate) { _, _ in proxy.scrollTo(session.pendingTasks.first?.id, anchor: .top) }
                 }
             }
-
-            Divider()
-            if let draft = session.draft, draft.target == .new {
-                TaskDraftView(session: session).id(draft.id).padding(12)
-            } else {
-                Button(action: session.beginNew) {
-                    Label("添加任务", systemImage: "plus")
-                        .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 16).padding(.vertical, 13)
-                        .contentShape(Rectangle())
+            if session.canAdd {
+                Divider()
+                if let draft = session.draft, draft.target == .new {
+                    TaskDraftView(session: session).id(draft.id).padding(12)
+                } else {
+                    Button(action: session.beginNew) {
+                        Label("添加任务", systemImage: "plus").frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 16).padding(.vertical, 13).contentShape(Rectangle())
+                    }.buttonStyle(.plain).disabled(store.isReadOnly)
+                        .accessibilityIdentifier("addTask").accessibilityLabel("添加任务")
                 }
-                .buttonStyle(.plain).disabled(store.isReadOnly)
-                .accessibilityIdentifier("addTask").accessibilityLabel("添加任务")
             }
         }
         .frame(width: 320, height: 400)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
         .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+    private func foldHeader(_ title: String, expanded: Binding<Bool>, id: String) -> some View {
+        Button { expanded.wrappedValue.toggle() } label: {
+            HStack {
+                Text(title).font(.caption)
+                Spacer()
+                Image(systemName: expanded.wrappedValue ? "chevron.down" : "chevron.right").font(.caption2)
+            }.foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 9).contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityLabel(title).accessibilityIdentifier(id)
     }
 }
 
@@ -86,18 +116,22 @@ private struct TaskRow: View {
                         Image(systemName: task.isCompleted ? "checkmark.circle.fill" : "circle")
                             .font(.system(size: 18)).foregroundStyle(task.isCompleted ? Color.accentColor : Color.secondary)
                     }
-                    .buttonStyle(.plain).padding(.top, 1)
+                    .buttonStyle(.plain).padding(.top, 1).disabled(!session.canToggle(task))
                     .accessibilityLabel(task.isCompleted ? "恢复任务：\(task.title)" : "完成任务：\(task.title)")
                     .accessibilityIdentifier("toggle-\(task.id)")
                     Button { session.beginEditing(task) } label: {
-                        Text(task.title).font(.system(size: 13)).multilineTextAlignment(.leading)
-                            .strikethrough(task.isCompleted)
-                            .foregroundStyle(task.isCompleted ? .secondary : .primary)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(task.title).font(.system(size: 13)).multilineTextAlignment(.leading)
+                                .strikethrough(task.isCompleted).foregroundStyle(task.isCompleted ? .secondary : .primary)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if let note = session.annotation(task) {
+                                Text(note).font(.caption2).foregroundStyle(.secondary)
+                            }
+                        }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain).accessibilityLabel("编辑任务：\(task.title)")
+                    .buttonStyle(.plain).disabled(!session.canEdit(task)).accessibilityLabel("编辑任务：\(task.title)")
                     .accessibilityIdentifier("title-\(task.id)")
+                    if session.canEdit(task) {
                     Button { session.requestDeletion(task) } label: {
                         Image(systemName: "trash").frame(width: 20, height: 20).contentShape(Rectangle())
                     }
@@ -105,6 +139,7 @@ private struct TaskRow: View {
                     .opacity(isHovered || session.pendingDeletion == task.id ? 1 : 0)
                     .help("删除任务").accessibilityLabel("删除任务：\(task.title)")
                     .accessibilityIdentifier("delete-\(task.id)")
+                    }
                 }
             }
             if session.pendingDeletion == task.id {

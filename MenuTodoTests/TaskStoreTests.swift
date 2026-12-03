@@ -30,7 +30,7 @@ final class TaskStoreTests: XCTestCase {
         XCTAssertEqual(reopened.tasks.count, 9)
         let data = try Data(contentsOf: url)
         let object = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
-        XCTAssertEqual(object["schemaVersion"] as? Int, 1)
+        XCTAssertEqual(object["schemaVersion"] as? Int, 2)
     }
 
     func testWhitespaceCannotCreateOrEraseTask() async throws {
@@ -42,7 +42,7 @@ final class TaskStoreTests: XCTestCase {
         XCTAssertEqual(store.tasks[0].title, "保留任务")
     }
 
-    func testRestoreReturnsToOriginalPositionAcrossDays() async throws {
+    func testPastCompletionCannotBeRestoredOnAnotherDay() async throws {
         var clock = Date(timeIntervalSince1970: 1_798_000_000)
         let store = TaskStore(repository: JSONTaskRepository(fileURL: try temporaryURL()), now: { clock })
         for name in ["一", "二", "三"] { store.add(title: name) }
@@ -50,10 +50,10 @@ final class TaskStoreTests: XCTestCase {
         store.toggle(id: id)
         XCTAssertEqual(store.sortedTasks.map(\.title), ["一", "三", "二"])
         clock.addTimeInterval(86_400 * 3)
-        store.toggle(id: id)
-        XCTAssertEqual(store.sortedTasks.map(\.title), ["一", "二", "三"])
+        XCTAssertFalse(store.toggle(id: id))
+        XCTAssertEqual(store.sortedTasks.map(\.title), ["一", "三", "二"])
         XCTAssertEqual(store.tasks[1].createdAt, Date(timeIntervalSince1970: 1_798_000_000))
-        XCTAssertEqual(store.tasks[1].updatedAt, clock)
+        XCTAssertEqual(store.tasks[1].updatedAt, Date(timeIntervalSince1970: 1_798_000_000))
     }
 
     func testCorruptFileAndFutureSchemaAreNeverOverwritten() async throws {

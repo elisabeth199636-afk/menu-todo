@@ -1,0 +1,107 @@
+PASS: one visible panel
+PASS: fixture schema migrated with no lost tasks
+PASS: hover exit 1
+PASS: hover enter 1
+PASS: date-arrow hover stays open 1
+PASS: hover exit 2
+PASS: hover enter 2
+PASS: date-arrow hover stays open 2
+PASS: hover exit 3
+PASS: hover enter 3
+PASS: date-arrow hover stays open 3
+PASS: hover exit 4
+PASS: hover enter 4
+PASS: date-arrow hover stays open 4
+PASS: hover exit 5
+PASS: hover enter 5
+PASS: date-arrow hover stays open 5
+PASS: hover exit 6
+PASS: hover enter 6
+PASS: date-arrow hover stays open 6
+PASS: hover exit 7
+PASS: hover enter 7
+PASS: date-arrow hover stays open 7
+PASS: hover exit 8
+PASS: hover enter 8
+PASS: date-arrow hover stays open 8
+PASS: hover exit 9
+PASS: hover enter 9
+PASS: date-arrow hover stays open 9
+PASS: hover exit 10
+PASS: hover enter 10
+PASS: date-arrow hover stays open 10
+PASS: hover exit 11
+PASS: hover enter 11
+PASS: date-arrow hover stays open 11
+PASS: hover exit 12
+PASS: hover enter 12
+PASS: date-arrow hover stays open 12
+PASS: hover exit 13
+PASS: hover enter 13
+PASS: date-arrow hover stays open 13
+PASS: hover exit 14
+PASS: hover enter 14
+PASS: date-arrow hover stays open 14
+PASS: hover exit 15
+PASS: hover enter 15
+PASS: date-arrow hover stays open 15
+PASS: hover exit 16
+PASS: hover enter 16
+PASS: date-arrow hover stays open 16
+PASS: hover exit 17
+PASS: hover enter 17
+PASS: date-arrow hover stays open 17
+PASS: hover exit 18
+PASS: hover enter 18
+PASS: date-arrow hover stays open 18
+PASS: hover exit 19
+PASS: hover enter 19
+PASS: date-arrow hover stays open 19
+PASS: hover exit 20
+PASS: hover enter 20
+PASS: date-arrow hover stays open 20
+PASS: Hover preserves foreground app
+PASS: overdue tasks shown today
+PASS: future task hidden today
+PASS: press unknownSection
+PASS: unknown completion retained in separate fold
+PASS: press unknownSection
+PASS: press previousDay
+PASS: date navigation does not close panel
+PASS: history hides adding
+PASS: history checkbox read-only
+PASS: history title read-only
+PASS: press selectedDate
+PASS: date text returns today
+PASS: press nextDay
+PASS: press nextDay
+PASS: future date contains its task
+PASS: future cannot complete early
+PASS: press addTask
+PASS: new future task uses selected date
+PASS: one visible panel
+PASS: panel reopen resets to today
+PASS: press addTask
+PASS: editing still prevents auto close
+PASS: press nextDay
+PASS: date navigation saves valid draft
+PASS: draft keeps its original selected date
+PASS: press selectedDate
+PASS: press toggle-F94D82E9-FF1E-47C8-A9FB-92D687F01995
+PASS: overdue completion archived today
+PASS: press completedSection
+PASS: completed region collapses
+PASS: press completedSection
+PASS: press toggle-F94D82E9-FF1E-47C8-A9FB-92D687F01995
+PASS: restore clears completion date and time
+PASS: press title-879F9EFE-E43C-4577-B347-099BC0602048
+PASS: inline editing regression
+PASS: press delete-19033DCA-B547-4D3B-9B3B-10EAC8A8CB64
+PASS: delete waits for confirmation
+PASS: press confirmDelete
+PASS: delete persists
+PASS: normal quit request
+PASS: app exited safely
+PASS: one visible panel
+PASS: offline relaunch leaves migrated task bytes unchanged
+ALL V1.1 DESKTOP CHECKS PASSED

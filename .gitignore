@@ -9,3 +9,13 @@ xcuserdata/
 .env
 .env.*
 !.env.example
+
+# Personal task data and local-only recovery artifacts
+**/tasks*.json
+**/*backup*/
+local-backups/
+backups/
+work/
+*.key
+*.p12
+*.mobileprovision

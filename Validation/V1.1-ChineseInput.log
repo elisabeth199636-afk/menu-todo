@@ -1,0 +1,17 @@
+PASS: one visible panel
+PASS: press addTask
+PASS: select built-in Chinese Pinyin for test
+preedit= Optional(ni hao)
+PASS: real Chinese preedit survives pointer exit
+PASS: candidate-confirming Enter does not submit task
+confirmed= Optional(nihao)
+PASS: Esc cancels the Latin text committed by Pinyin Return
+PASS: press addTask
+PASS: select Pinyin for the new editor
+Chinese candidate= 你好
+PASS: real IME produces Chinese candidate text
+PASS: Space chooses Chinese without submitting task
+PASS: Enter saves committed Chinese text
+PASS: saved title exactly matches the confirmed Chinese text
+PASS: original input source restored
+REAL IME CHECKS PASSED
