@@ -2,9 +2,21 @@
 
 macOS 原生菜单栏待办，SwiftUI + AppKit。当前源码版本 **V1.1 / 1.1.0（3）**，支持每日任务、未完成自动顺延和按日完成历史。唯一正式需求文档为 [PRD.md](PRD.md)。
 
-![Menu To-do 既有样式参考](Preview.png)
+![Menu To-do V1.1 日期与自动顺延预览](Preview.png)
 
-图为既有版本的视觉基线；V1.1 在同一面板中增加日期行、顺延标记和折叠区域。
+真实 V1.1 界面预览，使用虚构任务，展示日期导航、未完成顺延及可折叠的已完成区域。
+
+## 下载与安装
+
+从 [v1.1.0 发布页](https://github.com/elisabeth199636-afk/menu-todo/releases/tag/v1.1.0) 下载 **[MenuTodo-v1.1.0-macos-universal.zip](https://github.com/elisabeth199636-afk/menu-todo/releases/download/v1.1.0/MenuTodo-v1.1.0-macos-universal.zip)**。下载应用包即可试用，无需安装 Xcode。
+
+1. 如已安装旧版，先从菜单栏退出 Menu To-do。
+2. 解压 ZIP，将其中 `MenuTodo.app` 拖入「应用程序」文件夹，也可直接打开。
+3. 启动后，移入或点击菜单栏清单图标展开，在底部「＋ 添加任务」输入并保存。
+
+最低部署目标 macOS 14；应用包包含 Apple Silicon 和 Intel 两种架构，当前仅在 Apple Silicon / macOS 27.2.1 实测。此预览版使用本地 ad-hoc 签名，尚未完成 Developer ID 签名和 Apple 公证，首次打开可能被系统拦截。请核对来源和随包 SHA256 校验值，参阅 [Apple 官方说明](https://support.apple.com/zh-cn/102445)，或按下文使用源码在本机编译，无需关闭系统安全保护。
+
+升级请保留 Application Support 中的任务文件及迁移备份；不要为了更新删除数据目录。
 
 ## 使用方式
 
@@ -52,7 +64,7 @@ open .build/Build/Products/Debug/MenuTodo.app
 
 脚本仅为当前进程选择工具链，不修改系统 xcode-select。可用 `MENUTODO_BUILD_DIR` 指定构建目录。Debug 的 `MENUTODO_TEST_DATA_DIR` 仅用于隔离测试；Release 固定使用正式路径。无第三方依赖、账号、服务器、同步或提醒功能。
 
-V1.1 本次仅同步源码和文档，不创建 Release、不上传新安装包。[现有 Releases](https://github.com/elisabeth199636-afk/menu-todo/releases) 的 v0.2.0 下载包仍是上一版，不包含日期功能。应用当前使用本地 ad-hoc 签名，未完成 Developer ID 签名或 Apple 公证。
+v1.1.0 已提供包含日期功能的预览应用包；v0.2.0 保留作为历史版本。安装包通过 GitHub Release 附件分发，Git 仓库保留源码、测试和文档；真实任务及迁移备份不进入应用包或仓库。
 
 ## 验证范围
 
