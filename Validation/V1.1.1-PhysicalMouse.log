@@ -1,0 +1,66 @@
+PASS: one visible panel
+PASS: isolated fixture starts empty
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: hover closes panel
+PASS: one visible panel
+PASS: physical click target nextDay
+PASS: physical date arrow navigates
+PASS: date click keeps panel open
+PASS: physical click target selectedDate
+PASS: physical date text returns to today
+PASS: physical click target addTask
+PASS: physical click target saveTask
+PASS: physical add and save persist
+PASS: physical click target title-5805189E-9343-4FE6-9B5B-AB4C34C9DF9E
+PASS: physical editing and Enter save
+PASS: physical click target toggle-5805189E-9343-4FE6-9B5B-AB4C34C9DF9E
+PASS: physical completion saves completion day
+PASS: physical click target completedSection
+PASS: completed section folds
+PASS: physical click target completedSection
+PASS: physical click target toggle-5805189E-9343-4FE6-9B5B-AB4C34C9DF9E
+PASS: physical restore clears completion day
+PASS: physical click target delete-5805189E-9343-4FE6-9B5B-AB4C34C9DF9E
+PASS: delete waits for confirmation
+PASS: physical click target confirmDelete
+PASS: physical confirmed delete persists
+PASS: physical menu icon click opens
+PASS: physical menu icon click closes
+ALL PHYSICAL MOUSE CHECKS PASSED

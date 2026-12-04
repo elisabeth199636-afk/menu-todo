@@ -133,6 +133,7 @@ final class TaskSession: ObservableObject {
     func refreshDate() {
         guard !isInteracting else { return }
         let newToday = store.today
+        guard newToday != today else { return }
         if selectedDate == today { selectedDate = newToday }
         today = newToday
     }

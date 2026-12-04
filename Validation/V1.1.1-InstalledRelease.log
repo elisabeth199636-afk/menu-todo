@@ -1,0 +1,14 @@
+PASS: running the repaired installed app
+PASS: installed version 1.1.1
+PASS: real task file unchanged before launch
+PASS: all eight real tasks and five completed states retained
+PASS: one visible panel
+PASS: installed app opens today
+PASS: real saved pending task appears in repaired panel
+PASS: physical click target nextDay
+PASS: installed date arrow responds to physical click
+PASS: physical click target selectedDate
+PASS: installed date click returns today
+PASS: installed Hover closes
+PASS: opening and navigation leave real task bytes unchanged
+ALL INSTALLED RELEASE CHECKS PASSED

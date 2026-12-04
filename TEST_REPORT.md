@@ -63,3 +63,22 @@ Git 直连曾 SSL 超时，GitHub API 可用；最终同步使用普通快进语
 2026-12-03，按用户新指令重新构建 Release 通用应用，功能代码与已通过34项测试的V1.1提交一致。校验版本1.1.0（3）、Bundle Identifier、arm64/x86_64架构和本地代码签名；ZIP检查和SHA256校验通过。当前仍未进行Developer ID签名或Apple公证。
 
 新预览由独立Debug实例和4项虚构任务真实截图生成，日期行、昨天及原计划日标记、完成折叠区均可见。正式任务在预览前安全退出并备份，预览期间未改写正式JSON；截图结束后恢复本地正式应用。
+
+
+## 1.1.1 本机无响应修复 — 2026-12-04
+
+录屏显示菜单栏清单图标仍在，但 Hover / 点击不展开。对运行中的 1.1.0 采样，主线程在午夜计时器触发的 ObservableObjectPublisher 锁中等待；后台线程从 NSCalendarDayChanged 的 Objective-C selector 直接调用 TaskSession.refreshDate，SwiftUI 同步等待主线程。两者互相等待构成死锁。此前时钟注入测试未覆盖系统后台通知到 UI 的线程入口，这次补充该路径的回归。
+
+修复：使用 DateRefreshCoordinator 接收换日、时钟、时区和唤醒通知，回调只异步转入 MainActor；午夜计时器使用同一入口，合并待执行刷新。原 Objective-C 日期 selector 已移除；同日不重复发布 today，编辑保护仍保留。不更改 schema、Bundle Identifier、数据位置或原任务记录。
+
+验证结果：
+
+- Debug 构建及 37 项 XCTest 全通过，包含后台连发日期通知和主线程计时器均实际触发、同日不发布、编辑跨午夜保留草稿及停止取消回调。
+- Release 1.1.1（4）编译成功，包含 arm64 / x86_64，本地代码签名校验通过。
+- 使用完整现有视图和控制器的独立测试程序，在禁网及合成数据环境中连发 2,000 次后台换日/时钟/时区/唤醒通知；主线程心跳持续正常，随后真实鼠标交互全部通过。
+- 真实 CGEvent 鼠标测试覆盖 20 次 Hover、图标点击开关、日期切换和返回今天、新增、保存、编辑、完成、折叠、恢复及删除确认。
+- 更新本机应用并启动后，以真实鼠标只读检查原任务加载、日期导航和 Hover；任务文件与修复前备份逐字节一致。
+
+证据保存在 Validation/V1.1.1-Tests.log、V1.1.1-NotificationStress.log、V1.1.1-PhysicalMouse.log 和 V1.1.1-InstalledRelease.log。私人任务、应用旧版及线程采样仅留本地，不进入仓库。
+
+未修改系统时间、强制电脑睡眠或重启；跨日并发以可控时钟与后台通知验证。GitHub Release 未更新，公开 1.1.0 安装包尚不包含此次修复。既有 Intel 实机、macOS 14 和多屏覆盖边界保持不变。

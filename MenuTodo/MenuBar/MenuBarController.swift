@@ -11,6 +11,7 @@ final class MenuBarController: NSObject {
     private var hover = HoverState()
     private var transitionTimer: Timer?
     private var dateTimer: Timer?
+    private var dateRefreshCoordinator: DateRefreshCoordinator?
     private var globalClickMonitor: Any?
     private var localClickMonitor: Any?
     private var isMenuOpen = false
@@ -42,10 +43,15 @@ final class MenuBarController: NSObject {
         }
         configureStatusItem()
         configurePanel()
-        for name in [Notification.Name.NSCalendarDayChanged, .NSSystemTimeZoneDidChange, .NSSystemClockDidChange] {
-            NotificationCenter.default.addObserver(self, selector: #selector(dateChanged), name: name, object: nil)
+        var dateSources: [DateRefreshCoordinator.Source] = [
+            (.default, .NSCalendarDayChanged),
+            (.default, .NSSystemTimeZoneDidChange),
+            (.default, .NSSystemClockDidChange)
+        ]
+        dateSources.append((NSWorkspace.shared.notificationCenter, NSWorkspace.didWakeNotification))
+        dateRefreshCoordinator = DateRefreshCoordinator(sources: dateSources) { [weak self] in
+            self?.dateChanged()
         }
-        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(dateChanged), name: NSWorkspace.didWakeNotification, object: nil)
         scheduleDateRefresh()
         NotificationCenter.default.addObserver(self, selector: #selector(screenChanged),
                                                 name: NSApplication.didChangeScreenParametersNotification,
@@ -56,6 +62,7 @@ final class MenuBarController: NSObject {
     }
 
     func stop() {
+        dateRefreshCoordinator?.stop()
         dateTimer?.invalidate()
         transitionTimer?.invalidate()
         transitionTimer = nil
@@ -230,7 +237,7 @@ final class MenuBarController: NSObject {
         }
     }
 
-    @objc private func dateChanged() {
+    private func dateChanged() {
         session.refreshDate()
         scheduleDateRefresh()
     }
@@ -238,7 +245,7 @@ final class MenuBarController: NSObject {
         dateTimer?.invalidate()
         let interval = max(0.1, LocalDay.nextMidnight(after: Date()).timeIntervalSinceNow)
         dateTimer = Timer.scheduledTimer(withTimeInterval: interval, repeats: false) { [weak self] _ in
-            MainActor.assumeIsolated { self?.dateChanged() }
+            MainActor.assumeIsolated { self?.dateRefreshCoordinator?.requestRefresh() }
         }
         dateTimer?.tolerance = 1
     }

@@ -1,12 +1,14 @@
 # Menu To-do
 
-macOS 原生菜单栏待办，SwiftUI + AppKit。当前源码版本 **V1.1 / 1.1.0（3）**，支持每日任务、未完成自动顺延和按日完成历史。唯一正式需求文档为 [PRD.md](PRD.md)。
+macOS 原生菜单栏待办，SwiftUI + AppKit。当前源码版本 **V1.1 / 1.1.1（4）**，支持每日任务、未完成自动顺延和按日完成历史。唯一正式需求文档为 [PRD.md](PRD.md)。
 
 ![Menu To-do V1.1 日期与自动顺延预览](Preview.png)
 
 真实 V1.1 界面预览，使用虚构任务，展示日期导航、未完成顺延及可折叠的已完成区域。
 
 ## 下载与安装
+
+1.1.1 为本地修复版本，修正跨午夜后台通知引起的菜单栏无响应。下方 GitHub 附件仍为 1.1.0，尚不包含本次修复。
 
 从 [v1.1.0 发布页](https://github.com/elisabeth199636-afk/menu-todo/releases/tag/v1.1.0) 下载 **[MenuTodo-v1.1.0-macos-universal.zip](https://github.com/elisabeth199636-afk/menu-todo/releases/download/v1.1.0/MenuTodo-v1.1.0-macos-universal.zip)**。下载应用包即可试用，无需安装 Xcode。
 
