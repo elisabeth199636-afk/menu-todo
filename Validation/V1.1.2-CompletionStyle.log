@@ -1,0 +1,13 @@
+PASS: one visible panel
+PASS: physical click target toggle-477CEDA9-93D6-4E66-8A75-9927C234BB0A
+PASS: completion saved in fixture
+PASS: completed section appears immediately
+Immediate checkbox description: 恢复任务：调整交互动效
+PASS: checkbox immediately offers restore after completion
+PASS: completed title immediately becomes read-only
+PASS: completed row immediately removes pending-only delete
+PASS: physical click target toggle-477CEDA9-93D6-4E66-8A75-9927C234BB0A
+PASS: restoring persists
+PASS: restored row immediately shows pending control
+PASS: restored title editable without reopening
+ALL COMPLETION APPEARANCE CHECKS PASSED

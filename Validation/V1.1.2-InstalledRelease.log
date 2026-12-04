@@ -1,0 +1,11 @@
+PASS: real task data matches pre-update backup
+PASS: running installed repaired application
+PASS: running version 1.1.2
+PASS: one visible panel
+PASS: eight real tasks and six completion states preserved
+PASS: installed completed checkbox exposes restore state
+PASS: installed completed title is read-only
+PASS: installed completed row hides pending-only delete
+PASS: read-only verification leaves all real task bytes unchanged
+PASS: installed Hover closes normally
+ALL INSTALLED COMPLETION CHECKS PASSED

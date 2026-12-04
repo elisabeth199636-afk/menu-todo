@@ -45,14 +45,14 @@ struct TodoPanelView: View {
                     ScrollView {
                         LazyVStack(spacing: 0) {
                             ForEach(session.pendingTasks) { task in
-                                TaskRow(task: task, session: session).id(task.id)
+                                TaskRow(taskID: task.id, store: store, session: session).id(task.id)
                                 Divider().padding(.leading, 40)
                             }
                             if !session.completedTasks.isEmpty {
                                 foldHeader("已完成 · \(session.completedTasks.count)", expanded: $session.completedExpanded, id: "completedSection")
                                 if session.completedExpanded {
                                     ForEach(session.completedTasks) { task in
-                                        TaskRow(task: task, session: session).id(task.id)
+                                        TaskRow(taskID: task.id, store: store, session: session).id(task.id)
                                         Divider().padding(.leading, 40)
                                     }
                                 }
@@ -60,7 +60,7 @@ struct TodoPanelView: View {
                             if !session.unknownCompletedTasks.isEmpty {
                                 foldHeader("旧记录 · 日期未知（\(session.unknownCompletedTasks.count)）", expanded: $session.unknownExpanded, id: "unknownSection")
                                 if session.unknownExpanded {
-                                    ForEach(session.unknownCompletedTasks) { task in TaskRow(task: task, session: session).id(task.id) }
+                                    ForEach(session.unknownCompletedTasks) { task in TaskRow(taskID: task.id, store: store, session: session).id(task.id) }
                                 }
                             }
                         }.padding(.vertical, 4)
@@ -102,11 +102,20 @@ struct TodoPanelView: View {
 }
 
 private struct TaskRow: View {
-    let task: TodoTask
+    let taskID: UUID
+    @ObservedObject var store: TaskStore
     @ObservedObject var session: TaskSession
     @State private var isHovered = false
 
     var body: some View {
+        // Lazy rows can retain their identity when moving between sections.
+        // Resolve the current record instead of keeping the pre-toggle value.
+        if let task = store.tasks.first(where: { $0.id == taskID }) {
+            row(task)
+        }
+    }
+
+    private func row(_ task: TodoTask) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             if session.draft?.target == .existing(task.id), let draft = session.draft {
                 TaskDraftView(session: session).id(draft.id)
