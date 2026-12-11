@@ -9,33 +9,35 @@ final class TaskSession: ObservableObject {
         let target: Target
         var text: String
         let plannedDate: LocalDay
+        var groupID: UUID
     }
 
     let store: TaskStore
     @Published private(set) var today: LocalDay
     @Published private(set) var selectedDate: LocalDay
-    @Published var completedExpanded = true
+    @Published var completedExpanded = false
     @Published var unknownExpanded = false
     @Published private(set) var draft: Draft?
     @Published private(set) var validationMessage: String?
     @Published private(set) var pendingDeletion: UUID?
+    @Published private(set) var isManagingGroups = false
     var interactionChanged: ((Bool) -> Void)?
     var finalizeInput: (() -> Void)?
 
     init(store: TaskStore) { self.store = store; today = store.today; selectedDate = store.today }
-    var isInteracting: Bool { draft != nil || pendingDeletion != nil }
+    var isInteracting: Bool { draft != nil || pendingDeletion != nil || isManagingGroups }
 
     func beginNew() {
         refreshDate()
         guard !store.isReadOnly, canAdd, finishForClose() else { return }
-        draft = Draft(target: .new, text: "", plannedDate: selectedDate)
+        draft = Draft(target: .new, text: "", plannedDate: selectedDate, groupID: store.validGroupID(store.lastUsedGroupID))
         changed()
     }
 
     func beginEditing(_ task: TodoTask) {
         if draft?.target == .existing(task.id) { return }
         guard !store.isReadOnly, canEdit(task), finishForClose() else { return }
-        draft = Draft(target: .existing(task.id), text: task.title, plannedDate: task.plannedDate)
+        draft = Draft(target: .existing(task.id), text: task.title, plannedDate: task.plannedDate, groupID: task.groupID)
         changed()
     }
 
@@ -56,8 +58,8 @@ final class TaskSession: ObservableObject {
         }
         let saved: Bool
         switch draft.target {
-        case .new: saved = store.add(title: draft.text, plannedDate: draft.plannedDate)
-        case .existing(let id): saved = store.rename(id: id, title: draft.text)
+        case .new: saved = store.add(title: draft.text, plannedDate: draft.plannedDate, groupID: draft.groupID)
+        case .existing(let id): saved = store.rename(id: id, title: draft.text, groupID: draft.groupID)
         }
         if saved { cancel() }
         return saved
@@ -71,6 +73,7 @@ final class TaskSession: ObservableObject {
 
     @discardableResult
     func finishForClose() -> Bool {
+        guard !isManagingGroups else { return false }
         guard commit(cancelEmpty: true) else { return false }
         pendingDeletion = nil
         changed()
@@ -96,6 +99,31 @@ final class TaskSession: ObservableObject {
     func confirmDeletion() {
         guard let id = pendingDeletion else { return }
         if store.delete(id: id) { cancelDeletion() }
+    }
+
+    func updateGroup(_ id: UUID) { draft?.groupID = store.validGroupID(id) }
+    func beginManagingGroups() {
+        guard finishForClose() else { return }
+        isManagingGroups = true; changed()
+    }
+    func endManagingGroups() { isManagingGroups = false; changed() }
+    func canPin(_ task: TodoTask) -> Bool {
+        selectedDate == today && !task.isCompleted && task.plannedDate <= today
+    }
+    func togglePin(_ task: TodoTask) {
+        guard canPin(task), finishForClose() else { return }
+        store.togglePin(id: task.id)
+    }
+    var pinnedTasks: [TodoTask] {
+        guard selectedDate == today else { return [] }
+        return pendingTasks.filter(\.isPinned).sorted {
+            if $0.pinnedAt != $1.pinnedAt { return ($0.pinnedAt ?? .distantPast) < ($1.pinnedAt ?? .distantPast) }
+            if $0.sortOrder != $1.sortOrder { return $0.sortOrder < $1.sortOrder }
+            return $0.id.uuidString < $1.id.uuidString
+        }
+    }
+    func tasks(in groupID: UUID) -> [TodoTask] {
+        pendingTasks.filter { $0.groupID == groupID && (selectedDate != today || !$0.isPinned) }
     }
 
     var canAdd: Bool { selectedDate >= today }

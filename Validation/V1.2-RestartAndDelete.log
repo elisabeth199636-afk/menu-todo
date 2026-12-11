@@ -1,0 +1,14 @@
+PASS: one visible panel
+PASS: offline restart preserves exact persisted group and task bytes
+PASS: pin survives offline restart
+PASS: independent collapse survives restart
+PASS: restored collapse visible
+PASS: physical click target moreMenu
+PASS: physical click target deleteGroup-00000000-0000-0000-0000-000000000002
+PASS: physical click target confirmGroupDelete
+PASS: deleting nonempty group retains every task
+PASS: deleted group references all move to uncategorized
+PASS: pinned task preserves pin when group deleted
+PASS: physical click target closeGroupManager
+PASS: moved pinned task remains in focus
+ALL MANAGEMENT AND RESTART CHECKS PASSED

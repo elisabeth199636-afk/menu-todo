@@ -1,0 +1,48 @@
+PASS: one visible panel
+PASS: final hover closes 1
+PASS: one visible panel
+PASS: final hover closes 2
+PASS: one visible panel
+PASS: final hover closes 3
+PASS: one visible panel
+PASS: final hover closes 4
+PASS: one visible panel
+PASS: final hover closes 5
+PASS: one visible panel
+PASS: final hover closes 6
+PASS: one visible panel
+PASS: final hover closes 7
+PASS: one visible panel
+PASS: final hover closes 8
+PASS: one visible panel
+PASS: final hover closes 9
+PASS: one visible panel
+PASS: final hover closes 10
+PASS: one visible panel
+PASS: final hover closes 11
+PASS: one visible panel
+PASS: final hover closes 12
+PASS: one visible panel
+PASS: final hover closes 13
+PASS: one visible panel
+PASS: final hover closes 14
+PASS: one visible panel
+PASS: final hover closes 15
+PASS: one visible panel
+PASS: final hover closes 16
+PASS: one visible panel
+PASS: final hover closes 17
+PASS: one visible panel
+PASS: final hover closes 18
+PASS: one visible panel
+PASS: final hover closes 19
+PASS: one visible panel
+PASS: final hover closes 20
+PASS: one visible panel
+PASS: physical click target nextDay
+PASS: final date navigation does not close
+PASS: physical click target selectedDate
+PASS: physical click target pin-CA54AA85-7D93-4544-876D-38EDA5E8E1FF
+PASS: final unpin returns to group
+PASS: final focus hides when empty
+FINAL POINTER REGRESSION PASSED

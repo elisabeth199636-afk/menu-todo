@@ -30,7 +30,7 @@ final class TaskStoreTests: XCTestCase {
         XCTAssertEqual(reopened.tasks.count, 9)
         let data = try Data(contentsOf: url)
         let object = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
-        XCTAssertEqual(object["schemaVersion"] as? Int, 2)
+        XCTAssertEqual(object["schemaVersion"] as? Int, 3)
     }
 
     func testWhitespaceCannotCreateOrEraseTask() async throws {

@@ -75,6 +75,15 @@ struct RowHoverObserver: NSViewRepresentable {
 
 @MainActor
 final class RowHoverView: NSView {
+    private static let rows = NSHashTable<RowHoverView>.weakObjects()
+    static func refreshPointerLocations() {
+        for row in rows.allObjects { row.reportPointerLocation() }
+    }
+    private func reportPointerLocation() {
+        guard let window, window.isVisible else { onChange?(false); return }
+        let region = convert(visibleRect, to: nil)
+        onChange?(region.contains(window.convertPoint(fromScreen: NSEvent.mouseLocation)))
+    }
     var onChange: ((Bool) -> Void)?
     private var area: NSTrackingArea?
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
@@ -90,11 +99,28 @@ final class RowHoverView: NSView {
         refreshAfterLayout()
     }
 
+    override func setFrameOrigin(_ newOrigin: NSPoint) {
+        super.setFrameOrigin(newOrigin)
+        refreshAfterLayout()
+    }
+
+    override func setFrameSize(_ newSize: NSSize) {
+        super.setFrameSize(newSize)
+        refreshAfterLayout()
+    }
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        if window != nil { Self.rows.add(self) }
+        refreshAfterLayout()
+    }
+
     func refreshAfterLayout() {
         DispatchQueue.main.async { [weak self] in
             guard let self, let window = self.window else { return }
-            let local = self.convert(window.convertPoint(fromScreen: NSEvent.mouseLocation), from: nil)
-            self.onChange?(self.visibleRect.contains(local))
+            // SwiftUI can move a retained row between sections before AppKit
+            // has laid out its background view. Read geometry after layout.
+            window.contentView?.layoutSubtreeIfNeeded()
+            self.reportPointerLocation()
         }
     }
 

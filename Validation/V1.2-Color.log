@@ -1,0 +1,5 @@
+PASS: physical click target saveGroup
+chosen color persisted #F62D45
+PASS: native palette changes and saves group color
+PASS: physical click target closeGroupManager
+NATIVE COLOR CHANGE CHECK PASSED

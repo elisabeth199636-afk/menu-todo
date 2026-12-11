@@ -1,0 +1,12 @@
+PASS: running installed V1.2 application
+PASS: installed version 1.2.0
+PASS: one visible panel
+PASS: all 31 real tasks loaded
+PASS: five stable groups loaded
+PASS: original pending task visible in uncategorized group
+PASS: physical click target nextDay
+PASS: date arrow keeps panel open
+PASS: physical click target selectedDate
+PASS: read-only installed verification leaves all task bytes unchanged
+PASS: installed Hover closes
+INSTALLED V1.2 CHECKS PASSED

@@ -1,0 +1,9 @@
+PASS: one visible panel
+PASS: 140 synthetic tasks loaded
+PASS: 35 pins supported without limit
+PASS: group count excludes all 35 pins
+PASS: add button fixed during large-list scroll
+PASS: date navigation fixed during large-list scroll
+PASS: panel stays at original 320 by 400 size
+PASS: scrolling leaves every task intact
+LARGE LIST CHECKS PASSED

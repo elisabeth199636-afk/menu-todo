@@ -1,0 +1,25 @@
+Harness note: the final quit-status check used a stale NSRunningApplication value without pumping its run loop. The process did exit normally. The loop was corrected; offline restart and formal Release quit/restart were separately verified. See V1.2-RestartAndDelete.log and TEST_REPORT.md.
+
+PASS: group manager holds open away from pointer
+PASS: physical click target addGroup
+PASS: physical click target groupNameEditor
+PASS: physical click target saveGroup
+PASS: native group creation persists
+PASS: physical click target moveGroupUp-8FCB459C-37A0-4C78-889D-4DE36704AC67
+PASS: group up control persists order
+PASS: physical click target editGroup-8FCB459C-37A0-4C78-889D-4DE36704AC67
+PASS: physical click target groupNameEditor
+PASS: physical click target saveGroup
+PASS: native group rename keeps stable ID
+PASS: uncategorized delete disabled
+PASS: physical click target deleteGroup-8FCB459C-37A0-4C78-889D-4DE36704AC67
+PASS: group deletion awaits confirmation
+PASS: physical click target confirmGroupDelete
+PASS: group delete persists
+PASS: physical click target closeGroupManager
+PASS: physical click target groupSection-00000000-0000-0000-0000-000000000002
+PASS: physical click target pin-9819920E-9905-4EFC-A960-0C7255383E46
+PASS: pin another category
+PASS: physical click target groupSection-00000000-0000-0000-0000-000000000002
+PASS: normal quit requested with saved group and pin
+FAIL: normal quit completes

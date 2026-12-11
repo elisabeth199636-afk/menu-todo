@@ -11,6 +11,9 @@ struct TodoTask: Codable, Identifiable, Equatable {
     let plannedDate: LocalDay
     var completedLocalDate: LocalDay?
     let plannedDateIsMigrationDefault: Bool
+    var groupID: UUID = TaskGroup.uncategorizedID
+    var isPinned = false
+    var pinnedAt: Date?
     var metadata: [String: JSONValue] = [:]
     private var originalDateStrings: [String: String] = [:]
     private var originalDateValues: [String: Date] = [:]
@@ -25,7 +28,7 @@ struct TodoTask: Codable, Identifiable, Equatable {
     }
     private enum Keys: String, CodingKey, CaseIterable {
         case id, title, isCompleted, createdAt, updatedAt, completedAt, sortOrder
-        case plannedDate, completedLocalDate, plannedDateIsMigrationDefault
+        case plannedDate, completedLocalDate, plannedDateIsMigrationDefault, groupID, isPinned, pinnedAt
     }
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: Keys.self)
@@ -38,6 +41,9 @@ struct TodoTask: Codable, Identifiable, Equatable {
         plannedDate = try c.decode(LocalDay.self, forKey: .plannedDate)
         completedLocalDate = try c.decodeIfPresent(LocalDay.self, forKey: .completedLocalDate)
         plannedDateIsMigrationDefault = try c.decodeIfPresent(Bool.self, forKey: .plannedDateIsMigrationDefault) ?? false
+        groupID = try c.decode(UUID.self, forKey: .groupID)
+        isPinned = try c.decode(Bool.self, forKey: .isPinned)
+        pinnedAt = try c.decodeIfPresent(Date.self, forKey: .pinnedAt)
         metadata = try decodeMetadata(decoder, excluding: Keys.allCases.map(\.rawValue))
         for (key, value) in [(Keys.createdAt, createdAt), (.updatedAt, updatedAt), (.completedAt, completedAt)] {
             if let value, let string = try c.decodeIfPresent(String.self, forKey: key) {
@@ -60,6 +66,8 @@ struct TodoTask: Codable, Identifiable, Equatable {
         try c.encode(sortOrder, forKey: .sortOrder); try c.encode(plannedDate, forKey: .plannedDate)
         try c.encodeIfPresent(completedLocalDate, forKey: .completedLocalDate)
         try c.encode(plannedDateIsMigrationDefault, forKey: .plannedDateIsMigrationDefault)
+        try c.encode(groupID, forKey: .groupID); try c.encode(isPinned, forKey: .isPinned)
+        try c.encodeIfPresent(pinnedAt, forKey: .pinnedAt)
     }
     static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.id == rhs.id && lhs.title == rhs.title && lhs.isCompleted == rhs.isCompleted
@@ -67,27 +75,39 @@ struct TodoTask: Codable, Identifiable, Equatable {
         && lhs.sortOrder == rhs.sortOrder && lhs.plannedDate == rhs.plannedDate
         && lhs.completedLocalDate == rhs.completedLocalDate
         && lhs.plannedDateIsMigrationDefault == rhs.plannedDateIsMigrationDefault && lhs.metadata == rhs.metadata
+        && lhs.groupID == rhs.groupID && lhs.isPinned == rhs.isPinned && lhs.pinnedAt == rhs.pinnedAt
     }
 }
 
 struct TaskDocument: Codable, Equatable {
-    let schemaVersion: Int
+    var schemaVersion = 3
     var tasks: [TodoTask]
+    var groups: [TaskGroup] = TaskGroup.defaults
+    var collapsedGroupIDs: Set<UUID> = []
+    var lastUsedGroupID = TaskGroup.uncategorizedID
     var metadata: [String: JSONValue]
     init(tasks: [TodoTask], metadata: [String: JSONValue] = [:]) {
-        schemaVersion = 2; self.tasks = tasks; self.metadata = metadata
+        self.tasks = tasks; self.metadata = metadata
     }
-    enum Keys: String, CodingKey { case schemaVersion, tasks }
+    enum Keys: String, CodingKey, CaseIterable {
+        case schemaVersion, tasks, groups, collapsedGroupIDs, lastUsedGroupID
+    }
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: Keys.self)
         schemaVersion = try c.decode(Int.self, forKey: .schemaVersion)
         tasks = try c.decode([TodoTask].self, forKey: .tasks)
-        metadata = try decodeMetadata(decoder, excluding: ["schemaVersion", "tasks"])
+        groups = try c.decode([TaskGroup].self, forKey: .groups)
+        collapsedGroupIDs = try c.decode(Set<UUID>.self, forKey: .collapsedGroupIDs)
+        lastUsedGroupID = try c.decode(UUID.self, forKey: .lastUsedGroupID)
+        metadata = try decodeMetadata(decoder, excluding: Keys.allCases.map(\.rawValue))
     }
     func encode(to encoder: Encoder) throws {
         try encodeMetadata(metadata, encoder)
         var c = encoder.container(keyedBy: Keys.self)
         try c.encode(schemaVersion, forKey: .schemaVersion); try c.encode(tasks, forKey: .tasks)
+        try c.encode(groups, forKey: .groups)
+        try c.encode(collapsedGroupIDs.sorted { $0.uuidString < $1.uuidString }, forKey: .collapsedGroupIDs)
+        try c.encode(lastUsedGroupID, forKey: .lastUsedGroupID)
     }
 }
 

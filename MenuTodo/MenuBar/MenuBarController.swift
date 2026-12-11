@@ -15,6 +15,8 @@ final class MenuBarController: NSObject {
     private var globalClickMonitor: Any?
     private var localClickMonitor: Any?
     private var isMenuOpen = false
+    private var menuTrackingDepth = 0
+    private var menuObservers: [NSObjectProtocol] = []
 
     init(repository: TaskRepository = JSONTaskRepository.applicationRepository()) {
         store = TaskStore(repository: repository)
@@ -28,8 +30,8 @@ final class MenuBarController: NSObject {
         }
         session.interactionChanged = { [weak self] interacting in
             guard let self else { return }
-            self.hover.setInteractionLocked(interacting)
-            self.panel.allowsKeyboardFocus = self.session.draft != nil
+            self.hover.setInteractionLocked(interacting || self.menuTrackingDepth > 0 || self.isMenuOpen)
+            self.panel.allowsKeyboardFocus = self.session.draft != nil || self.session.isManagingGroups
             if !self.panel.allowsKeyboardFocus {
                 self.panel.makeFirstResponder(nil)
                 self.panel.resignKey()
@@ -53,6 +55,22 @@ final class MenuBarController: NSObject {
             self?.dateChanged()
         }
         scheduleDateRefresh()
+        for (name, delta) in [(NSMenu.didBeginTrackingNotification, 1), (NSMenu.didEndTrackingNotification, -1)] {
+            let token = NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { [weak self] _ in
+                let update: @MainActor () -> Void = { [weak self] in
+                    guard let self else { return }
+                    self.menuTrackingDepth = max(0, self.menuTrackingDepth + delta)
+                    self.hover.setInteractionLocked(self.session.isInteracting || self.menuTrackingDepth > 0 || self.isMenuOpen)
+                    if self.menuTrackingDepth == 0 && !self.isMenuOpen {
+                        let point = NSEvent.mouseLocation
+                        if self.iconFrame?.contains(point) != true && !self.panel.frame.contains(point) { self.leftRegion() }
+                    }
+                }
+                if Thread.isMainThread { MainActor.assumeIsolated { update() } }
+                else { Task { @MainActor in update() } }
+            }
+            menuObservers.append(token)
+        }
         NotificationCenter.default.addObserver(self, selector: #selector(screenChanged),
                                                 name: NSApplication.didChangeScreenParametersNotification,
                                                 object: nil)
@@ -62,6 +80,8 @@ final class MenuBarController: NSObject {
     }
 
     func stop() {
+        for token in menuObservers { NotificationCenter.default.removeObserver(token) }
+        menuObservers.removeAll()
         dateRefreshCoordinator?.stop()
         dateTimer?.invalidate()
         transitionTimer?.invalidate()
@@ -92,6 +112,7 @@ final class MenuBarController: NSObject {
 
     private func configurePanel() {
         panel.isReleasedWhenClosed = false
+        panel.acceptsMouseMovedEvents = true
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.hasShadow = true
@@ -191,9 +212,10 @@ final class MenuBarController: NSObject {
 
     private func installClickMonitors() {
         guard globalClickMonitor == nil, localClickMonitor == nil else { return }
-        globalClickMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
+        globalClickMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .mouseMoved]) { [weak self] event in
             MainActor.assumeIsolated {
-                guard let self, !self.isMenuOpen else { return }
+                if event.type == .mouseMoved { RowHoverView.refreshPointerLocations(); return }
+                guard let self, !self.isMenuOpen, self.menuTrackingDepth == 0, !self.session.isManagingGroups else { return }
                 let point = NSEvent.mouseLocation
                 // The system may route status-bar mouse-down through another process.
                 // Keep it for the button's mouse-up toggle instead of closing twice.
@@ -202,9 +224,10 @@ final class MenuBarController: NSObject {
                 }
             }
         }
-        localClickMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] event in
+        localClickMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .mouseMoved]) { [weak self] event in
             MainActor.assumeIsolated {
-                if let self, !self.isMenuOpen,
+                if event.type == .mouseMoved { RowHoverView.refreshPointerLocations(); return }
+                if let self, !self.isMenuOpen, self.menuTrackingDepth == 0, !self.session.isManagingGroups,
                    event.window !== self.panel, self.iconFrame?.contains(NSEvent.mouseLocation) != true {
                     self.closePanel()
                 }
@@ -226,11 +249,14 @@ final class MenuBarController: NSObject {
         hover.cancelPending()
         synchronize()
         let menu = NSMenu()
+        let manage = NSMenuItem(title: "管理分组", action: #selector(manageGroups), keyEquivalent: "")
+        manage.target = self; menu.addItem(manage); menu.addItem(.separator())
         let quit = NSMenuItem(title: "退出 Menu To-do", action: #selector(quitApplication), keyEquivalent: "q")
         quit.target = self
         menu.addItem(quit)
         menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
         isMenuOpen = false
+        hover.setInteractionLocked(session.isInteracting || menuTrackingDepth > 0)
         let point = NSEvent.mouseLocation
         if iconFrame?.contains(point) != true && (!panel.isVisible || !panel.frame.contains(point)) {
             leftRegion()
@@ -250,6 +276,10 @@ final class MenuBarController: NSObject {
         dateTimer?.tolerance = 1
     }
 
+    @objc private func manageGroups() {
+        session.beginManagingGroups()
+        if session.isManagingGroups { panel.allowsKeyboardFocus = true; panel.makeKey() }
+    }
     @objc private func quitApplication() { NSApp.terminate(nil) }
     @objc private func screenChanged() { if panel.isVisible { positionPanel() } }
     @objc private func spaceChanged() { closePanel() }

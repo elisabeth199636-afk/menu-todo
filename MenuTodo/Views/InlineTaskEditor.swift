@@ -48,6 +48,7 @@ struct InlineTaskEditor: NSViewRepresentable {
     @Binding var text: String
     let onCommit: () -> Void
     let onCancel: () -> Void
+    var accessibilityID = "taskEditor"
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -74,8 +75,8 @@ struct InlineTaskEditor: NSViewRepresentable {
         editor.textContainer?.containerSize = NSSize(width: 260, height: CGFloat.greatestFiniteMagnitude)
         editor.delegate = context.coordinator
         editor.string = text
-        editor.setAccessibilityLabel("任务内容")
-        editor.setAccessibilityIdentifier("taskEditor")
+        editor.setAccessibilityLabel(accessibilityID == "groupNameEditor" ? "分组名称" : "任务内容")
+        editor.setAccessibilityIdentifier(accessibilityID)
         editor.onCommit = { [weak coordinator = context.coordinator] in coordinator?.parent.onCommit() }
         editor.onCancel = { [weak coordinator = context.coordinator] in coordinator?.parent.onCancel() }
         scroll.documentView = editor

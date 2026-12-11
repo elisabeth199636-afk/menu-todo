@@ -1,0 +1,118 @@
+Test Suite 'All tests' started at 2026-12-11 11:31:14.414.
+Test Suite 'MenuTodoTests.xctest' started at 2026-12-11 11:31:14.415.
+Test Suite 'DailyTaskTests' started at 2026-12-11 11:31:14.415.
+Test Case '-[MenuTodoTests.DailyTaskTests testBackupFailureDoesNotTouchOriginal]' started.
+Test Case '-[MenuTodoTests.DailyTaskTests testBackupFailureDoesNotTouchOriginal]' passed (0.007 seconds).
+Test Case '-[MenuTodoTests.DailyTaskTests testCompletedHistoryOriginalDayAndActualDayDeduplicate]' started.
+Test Case '-[MenuTodoTests.DailyTaskTests testCompletedHistoryOriginalDayAndActualDayDeduplicate]' passed (0.008 seconds).
+Test Case '-[MenuTodoTests.DailyTaskTests testDSTCrossMonthYearAndStableCompletionAfterTimezoneChange]' started.
+Test Case '-[MenuTodoTests.DailyTaskTests testDSTCrossMonthYearAndStableCompletionAfterTimezoneChange]' passed (0.003 seconds).
+Test Case '-[MenuTodoTests.DailyTaskTests testHistoryReadOnlyAndFutureCannotComplete]' started.
+Test Case '-[MenuTodoTests.DailyTaskTests testHistoryReadOnlyAndFutureCannotComplete]' passed (0.003 seconds).
+Test Case '-[MenuTodoTests.DailyTaskTests testLeapDayAndInvalidLocalDayRejected]' started.
+Test Case '-[MenuTodoTests.DailyTaskTests testLeapDayAndInvalidLocalDayRejected]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.DailyTaskTests testLosslessIdempotentMigrationAndUnknownDates]' started.
+Test Case '-[MenuTodoTests.DailyTaskTests testLosslessIdempotentMigrationAndUnknownDates]' passed (0.008 seconds).
+Test Case '-[MenuTodoTests.DailyTaskTests testMidnightDeferredWhileEditingAndBrowsingDatePreserved]' started.
+Test Case '-[MenuTodoTests.DailyTaskTests testMidnightDeferredWhileEditingAndBrowsingDatePreserved]' passed (0.002 seconds).
+Test Case '-[MenuTodoTests.DailyTaskTests testMigrationDateFallbackNeverMovesOnLaterLoad]' started.
+Test Case '-[MenuTodoTests.DailyTaskTests testMigrationDateFallbackNeverMovesOnLaterLoad]' passed (0.005 seconds).
+Test Case '-[MenuTodoTests.DailyTaskTests testMigrationFailureRetainsOriginalAndCanRetry]' started.
+Test Case '-[MenuTodoTests.DailyTaskTests testMigrationFailureRetainsOriginalAndCanRetry]' passed (0.009 seconds).
+Test Case '-[MenuTodoTests.DailyTaskTests testNavigationSaveFailureRetainsDateAndDraft]' started.
+Test Case '-[MenuTodoTests.DailyTaskTests testNavigationSaveFailureRetainsDateAndDraft]' passed (0.001 seconds).
+Test Case '-[MenuTodoTests.DailyTaskTests testRealAtomicSaveFailureKeepsExistingFile]' started.
+Test Case '-[MenuTodoTests.DailyTaskTests testRealAtomicSaveFailureKeepsExistingFile]' passed (0.003 seconds).
+Test Case '-[MenuTodoTests.DailyTaskTests testRolloverDoesNotCopyOrChangeOriginalDatesAndFutureHidden]' started.
+Test Case '-[MenuTodoTests.DailyTaskTests testRolloverDoesNotCopyOrChangeOriginalDatesAndFutureHidden]' passed (0.008 seconds).
+Test Case '-[MenuTodoTests.DailyTaskTests testSavingAnotherTaskPreservesLegacyTimestampPrecision]' started.
+Test Case '-[MenuTodoTests.DailyTaskTests testSavingAnotherTaskPreservesLegacyTimestampPrecision]' passed (0.008 seconds).
+Test Case '-[MenuTodoTests.DailyTaskTests testUnknownLegacyRecordsRemainAccessibleOnLaterToday]' started.
+Test Case '-[MenuTodoTests.DailyTaskTests testUnknownLegacyRecordsRemainAccessibleOnLaterToday]' passed (0.004 seconds).
+Test Suite 'DailyTaskTests' passed at 2026-12-11 11:31:14.485.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.068 (0.070) seconds
+Test Suite 'DateRefreshCoordinatorTests' started at 2026-12-11 11:31:14.485.
+Test Case '-[MenuTodoTests.DateRefreshCoordinatorTests testBackgroundMidnightNotificationsAndTimerRefreshStayOnMainThread]' started.
+Test Case '-[MenuTodoTests.DateRefreshCoordinatorTests testBackgroundMidnightNotificationsAndTimerRefreshStayOnMainThread]' passed (0.014 seconds).
+Test Case '-[MenuTodoTests.DateRefreshCoordinatorTests testSameDayRefreshDoesNotPublishAndEditingDefersMidnight]' started.
+Test Case '-[MenuTodoTests.DateRefreshCoordinatorTests testSameDayRefreshDoesNotPublishAndEditingDefersMidnight]' passed (0.002 seconds).
+Test Case '-[MenuTodoTests.DateRefreshCoordinatorTests testStopCancelsQueuedAndFutureNotificationRefreshes]' started.
+Test Case '-[MenuTodoTests.DateRefreshCoordinatorTests testStopCancelsQueuedAndFutureNotificationRefreshes]' passed (0.000 seconds).
+Test Suite 'DateRefreshCoordinatorTests' passed at 2026-12-11 11:31:14.501.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.016 (0.017) seconds
+Test Suite 'GroupPinTests' started at 2026-12-11 11:31:14.501.
+Test Case '-[MenuTodoTests.GroupPinTests testCollapseAndLastSuccessfulGroupPersistAcrossRelaunch]' started.
+Test Case '-[MenuTodoTests.GroupPinTests testCollapseAndLastSuccessfulGroupPersistAcrossRelaunch]' passed (0.003 seconds).
+Test Case '-[MenuTodoTests.GroupPinTests testCompletionClearsPinAndRestoreKeepsOriginalGroup]' started.
+Test Case '-[MenuTodoTests.GroupPinTests testCompletionClearsPinAndRestoreKeepsOriginalGroup]' passed (0.006 seconds).
+Test Case '-[MenuTodoTests.GroupPinTests testFailedGroupDeletionIsAtomicAndLastGroupDoesNotChange]' started.
+Test Case '-[MenuTodoTests.GroupPinTests testFailedGroupDeletionIsAtomicAndLastGroupDoesNotChange]' passed (0.006 seconds).
+Test Case '-[MenuTodoTests.GroupPinTests testGroupsRenameReorderAndDeleteKeepAllTasksAndDates]' started.
+Test Case '-[MenuTodoTests.GroupPinTests testGroupsRenameReorderAndDeleteKeepAllTasksAndDates]' passed (0.030 seconds).
+Test Case '-[MenuTodoTests.GroupPinTests testGroupValidationAndManagementInteractionLock]' started.
+Test Case '-[MenuTodoTests.GroupPinTests testGroupValidationAndManagementInteractionLock]' passed (0.003 seconds).
+Test Case '-[MenuTodoTests.GroupPinTests testPinPartitionCountsOriginalOrderAndReadOnlyDates]' started.
+Test Case '-[MenuTodoTests.GroupPinTests testPinPartitionCountsOriginalOrderAndReadOnlyDates]' passed (0.044 seconds).
+Test Case '-[MenuTodoTests.GroupPinTests testRolloverKeepsGroupPinAndOriginalDatesAcrossRelaunch]' started.
+Test Case '-[MenuTodoTests.GroupPinTests testRolloverKeepsGroupPinAndOriginalDatesAcrossRelaunch]' passed (0.004 seconds).
+Test Case '-[MenuTodoTests.GroupPinTests testSubsecondPinOrderSurvivesRelaunch]' started.
+Test Case '-[MenuTodoTests.GroupPinTests testSubsecondPinOrderSurvivesRelaunch]' passed (0.009 seconds).
+Test Case '-[MenuTodoTests.GroupPinTests testV2MigrationFailureAndInvalidV3NeverOverwrite]' started.
+Test Case '-[MenuTodoTests.GroupPinTests testV2MigrationFailureAndInvalidV3NeverOverwrite]' passed (0.006 seconds).
+Test Case '-[MenuTodoTests.GroupPinTests testV2MigrationPreservesEveryFieldAndIsIdempotent]' started.
+Test Case '-[MenuTodoTests.GroupPinTests testV2MigrationPreservesEveryFieldAndIsIdempotent]' passed (0.005 seconds).
+Test Suite 'GroupPinTests' passed at 2026-12-11 11:31:14.619.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.117 (0.118) seconds
+Test Suite 'HoverAndPlacementTests' started at 2026-12-11 11:31:14.619.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testClickCloseCancelsPendingHover]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testClickCloseCancelsPendingHover]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testCloseRechecksActualPointerPosition]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testCloseRechecksActualPointerPosition]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testCloseRequires350Milliseconds]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testCloseRequires350Milliseconds]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testCrossingGapIntoPanelCancelsClose]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testCrossingGapIntoPanelCancelsClose]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testHoverRequires150Milliseconds]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testHoverRequires150Milliseconds]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testLeavingBeforeOpenCancelsIt]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testLeavingBeforeOpenCancelsIt]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testOutsideClickCancelsPendingTransition]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testOutsideClickCancelsPendingTransition]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testPanelClampsToBothScreenEdges]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testPanelClampsToBothScreenEdges]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testPanelHandlesNegativeDisplayCoordinates]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testPanelHandlesNegativeDisplayCoordinates]' passed (0.000 seconds).
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testTwentyHoverCycles]' started.
+Test Case '-[MenuTodoTests.HoverAndPlacementTests testTwentyHoverCycles]' passed (0.000 seconds).
+Test Suite 'HoverAndPlacementTests' passed at 2026-12-11 11:31:14.621.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'TaskStoreTests' started at 2026-12-11 11:31:14.621.
+Test Case '-[MenuTodoTests.TaskStoreTests testCorruptFileAndFutureSchemaAreNeverOverwritten]' started.
+Test Case '-[MenuTodoTests.TaskStoreTests testCorruptFileAndFutureSchemaAreNeverOverwritten]' passed (0.001 seconds).
+Test Case '-[MenuTodoTests.TaskStoreTests testEditingAndDeleteConfirmationSuspendHoverClose]' started.
+Test Case '-[MenuTodoTests.TaskStoreTests testEditingAndDeleteConfirmationSuspendHoverClose]' passed (0.001 seconds).
+Test Case '-[MenuTodoTests.TaskStoreTests testLongMultilineUnicodePersistsWithoutTruncation]' started.
+Test Case '-[MenuTodoTests.TaskStoreTests testLongMultilineUnicodePersistsWithoutTruncation]' passed (0.002 seconds).
+Test Case '-[MenuTodoTests.TaskStoreTests testPastCompletionCannotBeRestoredOnAnotherDay]' started.
+Test Case '-[MenuTodoTests.TaskStoreTests testPastCompletionCannotBeRestoredOnAnotherDay]' passed (0.008 seconds).
+Test Case '-[MenuTodoTests.TaskStoreTests testSessionCancelOutsideSaveAndDeleteConfirmation]' started.
+Test Case '-[MenuTodoTests.TaskStoreTests testSessionCancelOutsideSaveAndDeleteConfirmation]' passed (0.002 seconds).
+Test Case '-[MenuTodoTests.TaskStoreTests testTenTasksEditCompleteRestoreDeleteAndRelaunch]' started.
+Test Case '-[MenuTodoTests.TaskStoreTests testTenTasksEditCompleteRestoreDeleteAndRelaunch]' passed (0.099 seconds).
+Test Case '-[MenuTodoTests.TaskStoreTests testWhitespaceCannotCreateOrEraseTask]' started.
+Test Case '-[MenuTodoTests.TaskStoreTests testWhitespaceCannotCreateOrEraseTask]' passed (0.001 seconds).
+Test Case '-[MenuTodoTests.TaskStoreTests testWriteFailureLeavesLastSavedStateAndDraft]' started.
+Test Case '-[MenuTodoTests.TaskStoreTests testWriteFailureLeavesLastSavedStateAndDraft]' passed (0.000 seconds).
+Test Suite 'TaskStoreTests' passed at 2026-12-11 11:31:14.736.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.115 (0.115) seconds
+Test Suite 'TaskTextViewTests' started at 2026-12-11 11:31:14.736.
+Test Case '-[MenuTodoTests.TaskTextViewTests testEscapeCancelsPlainEditorAndOutsideUnmarkKeepsDisplayedText]' started.
+Test Case '-[MenuTodoTests.TaskTextViewTests testEscapeCancelsPlainEditorAndOutsideUnmarkKeepsDisplayedText]' passed (0.136 seconds).
+Test Case '-[MenuTodoTests.TaskTextViewTests testMarkedChineseTextDoesNotSubmitUntilNextEnter]' started.
+Test Case '-[MenuTodoTests.TaskTextViewTests testMarkedChineseTextDoesNotSubmitUntilNextEnter]' passed (0.001 seconds).
+Test Suite 'TaskTextViewTests' passed at 2026-12-11 11:31:14.873.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.137 (0.137) seconds
+Test Suite 'MenuTodoTests.xctest' passed at 2026-12-11 11:31:14.873.
+	 Executed 47 tests, with 0 failures (0 unexpected) in 0.455 (0.459) seconds
+Test Suite 'All tests' passed at 2026-12-11 11:31:14.873.
+	 Executed 47 tests, with 0 failures (0 unexpected) in 0.455 (0.459) seconds

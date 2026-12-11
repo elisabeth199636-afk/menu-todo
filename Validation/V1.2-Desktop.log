@@ -1,0 +1,83 @@
+PASS: one visible panel
+PASS: hover close 0
+PASS: one visible panel
+PASS: hover close 1
+PASS: one visible panel
+PASS: hover close 2
+PASS: one visible panel
+PASS: hover close 3
+PASS: one visible panel
+PASS: hover close 4
+PASS: one visible panel
+PASS: hover close 5
+PASS: one visible panel
+PASS: hover close 6
+PASS: one visible panel
+PASS: hover close 7
+PASS: one visible panel
+PASS: hover close 8
+PASS: one visible panel
+PASS: hover close 9
+PASS: one visible panel
+PASS: hover close 10
+PASS: one visible panel
+PASS: hover close 11
+PASS: one visible panel
+PASS: hover close 12
+PASS: one visible panel
+PASS: hover close 13
+PASS: one visible panel
+PASS: hover close 14
+PASS: one visible panel
+PASS: hover close 15
+PASS: one visible panel
+PASS: hover close 16
+PASS: one visible panel
+PASS: hover close 17
+PASS: one visible panel
+PASS: hover close 18
+PASS: one visible panel
+PASS: hover close 19
+PASS: one visible panel
+PASS: empty focus section hidden
+PASS: hover does not shift title layout
+PASS: physical click target pin-CA54AA85-7D93-4544-876D-38EDA5E8E1FF
+PASS: pin persisted immediately
+PASS: focus section appears
+PASS: pinned row updates immediately
+PASS: group excludes pinned count
+PASS: physical click target groupSection-00000000-0000-0000-0000-000000000001
+PASS: group collapse persisted
+PASS: physical click target pin-CA54AA85-7D93-4544-876D-38EDA5E8E1FF
+PASS: unpin hides empty focus
+PASS: unpin does not expand collapsed group
+PASS: physical click target groupSection-00000000-0000-0000-0000-000000000001
+PASS: physical click target pin-CA54AA85-7D93-4544-876D-38EDA5E8E1FF
+PASS: physical click target toggle-CA54AA85-7D93-4544-876D-38EDA5E8E1FF
+PASS: complete clears pin atomically
+PASS: completed pinned task leaves focus
+PASS: physical click target completedSection
+PASS: physical click target toggle-CA54AA85-7D93-4544-876D-38EDA5E8E1FF
+PASS: restore stays unpinned
+PASS: physical click target addTask
+PASS: physical click target taskGroupPicker
+PASS: category choice keeps draft open
+PASS: editing prevents hover close
+PASS: physical click target saveTask
+PASS: new task uses chosen category
+PASS: physical click target addTask
+PASS: physical click target saveTask
+PASS: last successful category reused
+PASS: physical click target nextDay
+PASS: future has no focus section
+PASS: physical click target addTask
+PASS: physical click target saveTask
+PASS: future add keeps selected day
+PASS: physical click target selectedDate
+PASS: future task hidden today
+PASS: physical click target previousDay
+PASS: history remains read-only
+PASS: physical click target selectedDate
+PASS: physical click target moreMenu
+PASS: management prevents hover close
+ALL PRIMARY DESKTOP CHECKS PASSED
